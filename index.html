@@ -8,107 +8,345 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='20' cy='60' r='9' fill='%231c1c1c'/><circle cx='45' cy='45' r='9' fill='%231c1c1c'/><circle cx='80' cy='30' r='9' fill='%231c1c1c'/><circle cx='65' cy='70' r='9' fill='%231c1c1c'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#ffffff;
-  --ink:#1c1c1c;
-  --text:#4a4a4a;
-  --muted:#8a8a8a;
-  --line:#e8e8e8;
-  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
+:root{--bg:#fff;--soft:#f6f6f6;--ink:#1c1c1c;--text:#4a4a4a;--muted:#8a8a8a;--line:#e6e6e6;
+--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
-html{color-scheme:light;background:var(--bg)}
-body{font:400 17px/1.65 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+html{color-scheme:light;background:var(--bg);scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 17px/1.65 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
-.wrap{max-width:620px;margin:0 auto;padding:14vh 24px 10vh}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+code{font-family:var(--mono);font-size:.9em;color:var(--ink)}
 
-.logo{display:block;width:112px;height:auto}
-.logo .l{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease .1s forwards}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:60px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;margin-right:auto}
+nav a:not(.brand):not(.btn){font-size:15px;text-decoration:none;color:var(--text);transition:color .15s}
+nav a:not(.brand):not(.btn):hover{color:var(--ink)}
+.btn{display:inline-block;padding:14px 28px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:background .15s,transform .2s}
+.btn:hover{background:#000;transform:translateY(-2px)}
+.btn.sm{padding:8px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #cfcfcf}
+.btn.ghost:hover{background:var(--soft);transform:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:9vh 0 6vh}
+.logo{width:96px;height:auto;display:block}
+.logo .l{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease .1s forwards}
 .logo ellipse{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s ease forwards;animation-delay:calc(var(--i)*.18s + .1s)}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+h1{margin-top:34px;font-size:clamp(46px,9vw,96px);line-height:.95;letter-spacing:-.05em;font-weight:700;color:var(--ink)}
+h1 span{color:#c4c4c4;font-weight:400}
+.tag{margin-top:18px;font-size:clamp(22px,3.2vw,32px);line-height:1.2;letter-spacing:-.03em;font-weight:500;color:var(--ink)}
+.lead{margin-top:18px;max-width:31em;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+.shotw{position:relative;justify-self:center;transition:transform .25s ease-out;will-change:transform}
+.shotw::before{content:"";position:absolute;inset:8% -14% -6%;border-radius:50%;background:radial-gradient(circle,#ececec,transparent 68%);z-index:-1}
+.shot{display:block;width:100%;max-width:300px;height:auto;border:1px solid var(--line);border-radius:16px;box-shadow:0 50px 80px -34px rgba(0,0,0,.4)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.hero>div:first-child>*:not(.logo){animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.2s!important}.tag{animation-delay:.3s!important}.lead{animation-delay:.4s!important}.acts{animation-delay:.5s!important}.note{animation-delay:.6s!important}
+.shotw{animation:up 1s cubic-bezier(.2,.7,.2,1) .35s both}
 
-h1{margin-top:44px;font-size:clamp(40px,9vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--ink)}
-h1 span{color:#b5b5b5;font-weight:400}
-.lead{margin-top:22px;max-width:30em;font-size:19px;color:var(--text)}
+/* sections */
+section{padding:12vh 0 0}
+h2{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-.04em;font-weight:700;color:var(--ink);max-width:16em}
+.sub{margin-top:14px;max-width:34em;font-size:18px}
 
-.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin-top:36px}
-.btn{display:inline-block;padding:14px 26px;border-radius:12px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;transition:background .15s}
-.btn:hover{background:#000}
-.link{color:var(--ink);text-underline-offset:4px;text-decoration-color:#c9c9c9;transition:text-decoration-color .15s}
-.link:hover{text-decoration-color:var(--ink)}
-.note{margin-top:14px;font-size:14px;color:var(--muted)}
+/* flow */
+.flows{margin-top:44px;display:grid;gap:18px}
+.fl{padding:26px;background:var(--soft);border-radius:18px;overflow-x:auto}
+.fl h3{margin-bottom:34px;font-size:14px;font-weight:600;color:var(--muted)}
+.flow{display:flex;align-items:center;min-width:max-content}
+.n{padding:13px 18px;border:1px solid #d9d9d9;border-radius:12px;background:#fff;font-weight:600;color:var(--ink);white-space:nowrap}
+.n.k{background:var(--ink);border-color:var(--ink);color:#fff}
+.ln{position:relative;flex:1;min-width:64px;height:1px;background:#cfcfcf}
+.ln::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink);animation:dot 2.2s linear infinite}
+.ln i{position:absolute;top:-25px;left:50%;transform:translateX(-50%);font:500 12px var(--mono);font-style:normal;color:var(--muted)}
+.flow .ln:nth-of-type(2)::after{animation-delay:.3s}.flow .ln:nth-of-type(3)::after{animation-delay:.6s}.flow .ln:nth-of-type(4)::after{animation-delay:.9s}
+@keyframes dot{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
 
-.shot{display:block;width:260px;max-width:100%;height:auto;margin-top:72px;border:1px solid var(--line);border-radius:14px}
+/* start */
+.start{margin-top:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+ol{list-style:none;padding:0;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+ol li:last-child{border-bottom:1px solid var(--line)}
+ol li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+ol b{display:block;color:var(--ink);font-size:18px}
+.term{background:#151515;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.tb{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #2a2a2a;font:400 12.5px var(--mono);color:#8a8a8a}
+.tb i{width:9px;height:9px;border-radius:50%;background:#333}
+.tb span{margin-left:auto}
+.term pre{min-height:196px;padding:20px;font:400 14px/1.95 var(--mono);color:#d8d8d8;white-space:pre-wrap}
+.term pre b{color:#fff;font-weight:500}
+.pg{height:3px;background:#262626}
+.pg b{display:block;height:100%;width:0;background:#fff;transition:width .6s ease}
+.rp{display:block;margin:12px 20px 16px;padding:0;border:0;background:none;color:#8a8a8a;font:400 13px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rp:hover{color:#fff}
 
-section{margin-top:80px}
-h2{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:14px}
-ul,ol{list-style:none;padding:0}
-li{padding:14px 0;border-top:1px solid var(--line);color:var(--ink)}
-li:last-child{border-bottom:1px solid var(--line)}
-ol{counter-reset:s}
-ol li{display:flex;gap:18px;counter-increment:s}
-ol li::before{content:counter(s);color:var(--muted);min-width:1ch}
+/* grid */
+.grid{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.g{padding:30px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s,color .25s}
+.g h3{font-size:19px;letter-spacing:-.02em;color:var(--ink);transition:color .25s;margin-bottom:6px}
+.g:hover{background:var(--ink)}.g:hover h3{color:#fff}.g:hover p{color:#bdbdbd}
 
-footer{margin-top:80px;font-size:14px;color:var(--muted)}
-footer a{text-underline-offset:3px}
+/* dark */
+.dark{margin-top:12vh;padding:12vh 0;background:#151515;color:#bdbdbd}
+.dark h2{color:#fff}.dark .sub{color:#a8a8a8}
+.pv{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.pv ul{list-style:none;padding:0}
+.pv li{padding:14px 0;border-top:1px solid #2a2a2a}
+.pv li b{color:#fff;font-weight:600}
+.cb{padding:20px;background:#0d0d0d;border:1px solid #2a2a2a;border-radius:12px;font:400 13.5px/1.8 var(--mono);color:#e4e4e4;white-space:pre;overflow-x:auto}
+.cb em{font-style:normal;color:#777}
+.lim{margin-top:18px;padding:18px 20px;border:1px dashed #555;border-radius:12px;font-size:15px}
+.lim b{color:#fff}
 
+/* install */
+.tabs{margin-top:38px;display:flex;gap:8px}
+.tabs button{padding:10px 20px;border:1px solid #d4d4d4;border-radius:99px;background:#fff;font:600 15px var(--sans);color:var(--text);cursor:pointer;transition:all .15s}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pan{display:none;margin-top:22px}.pan.on{display:block;animation:up .4s ease both}
+.pan .cb{margin-top:12px;background:var(--soft);border-color:var(--line);color:var(--ink)}
+.pan .cb em{color:#999}
+.req{margin-top:16px;font-size:15px;color:var(--muted)}
+table{width:100%;margin-top:34px;border-collapse:collapse;font-size:15px}
+th,td{padding:13px 12px 13px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;font-weight:500;color:var(--muted)}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}td:last-child{font-family:var(--mono);color:var(--ink);font-size:14px}
+tr:last-child td{border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{padding:18px 0;font-weight:600;color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-weight:400;color:var(--muted);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;max-width:40em}
+.road{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px}
+.road li{list-style:none;padding:14px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;color:var(--ink)}
+.road li::before{content:"";width:14px;height:14px;border:1.5px solid #bbb;border-radius:4px;flex:none}
+.road li:first-child::before{border-color:var(--ink);background:var(--ink)}
+.cta{text-align:center;padding:14vh 0 4vh}
+.cta h2{margin:0 auto}.cta .acts{justify-content:center}
+footer{margin-top:10vh;padding:34px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer p+p{margin-top:8px}
+
+html.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media (max-width:820px){
+  nav a:not(.brand):not(.btn){display:none}
+  .hero,.start,.pv{grid-template-columns:1fr}
+  .shotw{order:-1;max-width:230px}.grid,.road{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){
-  .logo .l,.logo ellipse{animation:none;stroke-dashoffset:0;opacity:1}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none}
+  .logo .l{stroke-dashoffset:0}.logo ellipse{opacity:1}.ln::after{left:50%}
 }
 </style>
 </head>
 <body>
-<main class="wrap">
 
-  <svg class="logo" viewBox="120 50 460 270" role="img" aria-label="Cry{mevpn} logo">
-    <path class="l" pathLength="1" d="M177 148L352 112L519 86L438 225L285 284" fill="none" stroke="#1c1c1c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-    <g fill="#1c1c1c">
-      <ellipse style="--i:0" cx="177" cy="148" rx="38" ry="28"/>
-      <ellipse style="--i:1" cx="352" cy="112" rx="38" ry="28"/>
-      <ellipse style="--i:2" cx="519" cy="86" rx="38" ry="28"/>
-      <ellipse style="--i:3" cx="438" cy="225" rx="38" ry="28"/>
-      <ellipse style="--i:4" cx="285" cy="284" rx="38" ry="28"/>
-    </g>
-  </svg>
+<nav><div class="w">
+  <a class="brand" href="#top">Cry{mevpn}</a>
+  <a href="#how">How it works</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#install">Install</a>
+  <a class="btn sm" href="https://github.com/StarsMage/CryMeVPN/releases/latest" target="_blank" rel="noopener">Download</a>
+</div></nav>
 
-  <h1>Cry<span>{</span>mevpn<span>}</span></h1>
-  <p class="lead">A desktop VPN client built on the Xray core. It deploys your own VPN server to your VPS in a few clicks.</p>
+<main>
+<div class="w">
+  <header class="hero" id="top">
+    <div>
+      <svg class="logo" viewBox="120 50 460 270" role="img" aria-label="Cry{mevpn} logo">
+        <path class="l" pathLength="1" d="M177 148L352 112L519 86L438 225L285 284" fill="none" stroke="#1c1c1c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#1c1c1c"><ellipse style="--i:0" cx="177" cy="148" rx="38" ry="28"/><ellipse style="--i:1" cx="352" cy="112" rx="38" ry="28"/><ellipse style="--i:2" cx="519" cy="86" rx="38" ry="28"/><ellipse style="--i:3" cx="438" cy="225" rx="38" ry="28"/><ellipse style="--i:4" cx="285" cy="284" rx="38" ry="28"/></g>
+      </svg>
+      <h1>Cry<span>{</span>mevpn<span>}</span></h1>
+      <p class="tag">Your own VPN on your own VPS.</p>
+      <p class="lead">A desktop VPN client built on the Xray core. It deploys your own VPN server to your VPS in a few clicks.</p>
+      <div class="acts">
+        <a class="btn" href="https://github.com/StarsMage/CryMeVPN/releases/latest" target="_blank" rel="noopener">Download</a>
+        <a class="btn ghost" href="https://github.com/StarsMage/CryMeVPN" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <p class="note">Windows and Linux (GNOME). Free and open source, MIT License.</p>
+    </div>
+    <div class="shotw" id="tilt"><img class="shot" src="images/app.png" alt="Cry{mevpn} main window" onerror="this.parentNode.remove()"></div>
+  </header>
 
-  <div class="actions">
-    <a class="btn" href="https://github.com/StarsMage/CryMeVPN/releases/latest" target="_blank" rel="noopener">Download</a>
-    <a class="link" href="https://github.com/StarsMage/CryMeVPN" target="_blank" rel="noopener">View on GitHub</a>
+  <section id="how" class="rv">
+    <h2>No console. No third parties.</h2>
+    <p class="sub">Cry connects to your VPS over SSH, sets everything up with Docker, and then routes your traffic through your own server.</p>
+    <div class="flows">
+      <div class="fl"><h3>Deploy</h3>
+        <div class="flow"><span class="n">Application</span><span class="ln"><i>SSH</i></span><span class="n k">Your VPS: Docker + Xray</span></div></div>
+      <div class="fl"><h3>Traffic</h3>
+        <div class="flow"><span class="n">Browser</span><span class="ln"></span><span class="n">Local proxy</span><span class="ln"></span><span class="n">Xray client</span><span class="ln"></span><span class="n k">Your VPS</span><span class="ln"></span><span class="n">Internet</span></div></div>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2>Up and running in three clicks.</h2>
+    <div class="start">
+      <ol>
+        <li><div><b>Get started</b>Enter the IP address of your VPS, the SSH port, the Xray port, the user and the password or a private key.</div></li>
+        <li><div><b>Deploy Server</b>Wait until the server is configured. Docker is installed automatically if it is missing.</div></li>
+        <li><div><b>Connect</b>Check your new IP address, for example on ip8.com.</div></li>
+      </ol>
+      <div class="term" id="term">
+        <div class="tb"><i></i><i></i><i></i><span>Example deploy log</span></div>
+        <pre id="log"></pre><div class="pg"><b id="pb"></b></div>
+        <button class="rp" id="rp" type="button">Replay</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="rv">
+    <h2>Everything you need, nothing you don’t.</h2>
+    <div class="grid">
+      <div class="g"><h3>Deploys over SSH</h3><p>Installs Xray on your VPS using Docker. No manual commands on the server.</p></div>
+      <div class="g"><h3>VLESS + Reality</h3><p>Options for the camouflage domain, TLS fingerprint and DNS.</p></div>
+      <div class="g"><h3>Local proxies</h3><p>HTTP and SOCKS proxies with configurable ports.</p></div>
+      <div class="g"><h3>System proxy</h3><p>Configured automatically on Windows and GNOME.</p></div>
+      <div class="g"><h3>Tray icon</h3><p>Lives in the system tray on Windows.</p></div>
+      <div class="g"><h3>Encrypted storage</h3><p>Your saved server configurations stay encrypted on your computer.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="dark" id="privacy">
+  <div class="w rv">
+    <h2>Privacy you can verify.</h2>
+    <p class="sub">Server logs are disabled. You do not have to take our word for it, you can check it on your own server.</p>
+    <div class="pv">
+      <div>
+        <div class="cb">"log": {
+  "loglevel": "warning",
+  "access": "none"
+}</div>
+        <div class="cb" style="margin-top:14px"><em># find the container</em>
+docker ps
+<em># there must be no "accepted ..." lines</em>
+docker logs &lt;container&gt;</div>
+      </div>
+      <ul>
+        <li><b>No servers, no accounts.</b> The project does not own any.</li>
+        <li><b>Docker logs are capped at 1 MB.</b></li>
+        <li><b>Stored locally.</b> Saved servers are encrypted on your computer.</li>
+        <li><b>One request to GitHub.</b> Cry contacts GitHub only to download the Xray binary on the first launch.</li>
+        <li><b>Your hosting provider is a separate matter.</b> Cry cannot control what it records.</li>
+      </ul>
+    </div>
+    <p class="lim"><b>Known limitation.</b> SSH host key verification is not implemented yet. It is the first item on the roadmap. Until then, deploy only over networks you trust.</p>
   </div>
-  <p class="note">Windows and Linux (GNOME).</p>
+</div>
 
-  <img class="shot" src="images/app.png" alt="Cry{mevpn} main window" onerror="this.remove()">
+<div class="w">
+  <section id="install" class="rv">
+    <h2>Install in a minute.</h2>
+    <p class="req">Requirements: a Linux VPS with root access and an open port. Docker is installed automatically if it is missing.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="win">Windows</button>
+      <button role="tab" aria-selected="false" data-t="lin">Linux (GNOME)</button>
+    </div>
+    <div class="pan on" id="win">
+      <ol>
+        <li><div><b>Download</b>Get the .exe from the Releases page.</div></li>
+        <li><div><b>Verify</b>Compare its SHA256 hash with the value in the release notes.<div class="cb"><em># PowerShell</em>
+Get-FileHash .\Cry.exe</div></div></li>
+        <li><div><b>Run it</b></div></li>
+      </ol>
+    </div>
+    <div class="pan" id="lin">
+      <ol>
+        <li><div><b>Install the dependencies</b>Package names may differ by distribution.<div class="cb">sudo apt install libgtk-3-0 libwebkit2gtk-4.0-37</div></div></li>
+        <li><div><b>Download and run</b>Get the binary from the Releases page.<div class="cb">chmod +x Cry
+./Cry</div></div></li>
+      </ol>
+    </div>
+  </section>
 
-  <section>
-    <h2>Why Cry{mevpn}</h2>
-    <ul>
-      <li>No third-party servers. You use your own VPS.</li>
-      <li>No log storage.</li>
-      <li>No selling of your data.</li>
-      <li>No console hassle. No manual commands on the server.</li>
+  <section class="rv">
+    <h2>Advanced, when you want it.</h2>
+    <p class="sub">The Advanced panel lets you tune the details. Port 443 for Xray is recommended: Reality traffic looks the most natural there.</p>
+    <table>
+      <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>
+      <tr><td>Camouflage domain</td><td>The site your server pretends to be (Reality)</td><td>www.openssl.org</td></tr>
+      <tr><td>Camouflage port</td><td>Port of the camouflage domain</td><td>443</td></tr>
+      <tr><td>Fingerprint</td><td>TLS fingerprint of the client</td><td>Firefox</td></tr>
+      <tr><td>DNS</td><td>DNS server used by the VPS</td><td>Cloudflare</td></tr>
+      <tr><td>Local HTTP port</td><td>Port of the local HTTP proxy</td><td>10809</td></tr>
+      <tr><td>Local SOCKS port</td><td>Port of the local SOCKS proxy</td><td>10808</td></tr>
+    </table>
+  </section>
+
+  <section class="rv">
+    <h2>Common issues.</h2>
+    <div style="margin-top:34px">
+      <details><summary>Xray takes a long time to download</summary><p>Download it manually from the Xray-core releases on GitHub and place <code>xray.exe</code> into the <code>...\CryMeVpn\bin\</code> folder.</p></details>
+      <details><summary>“Port already in use”</summary><p>Stop the old process. On Windows run <code>taskkill /F /IM xray.exe</code>.</p></details>
+      <details><summary>SSH fails to connect</summary><p>Check the IP address, the SSH port and the password.</p></details>
+      <details><summary>No internet after the application crashed</summary><p>Turn off the system proxy. Windows: Settings, Network &amp; Internet, Proxy. GNOME: Settings, Network, Network Proxy, Disabled.</p></details>
+    </div>
+  </section>
+
+  <section class="rv">
+    <h2>What’s next.</h2>
+    <ul class="road" style="padding:0">
+      <li>SSH host key verification</li><li>TUN mode</li><li>macOS support</li>
+      <li>Connect and Disconnect from the tray</li><li>Settings screen</li><li>Privacy enhancements</li>
     </ul>
   </section>
 
-  <section>
-    <h2>How to start</h2>
-    <ol>
-      <li>Enter the IP address, SSH port and credentials of your VPS.</li>
-      <li>Click Deploy Server and wait until it is configured.</li>
-      <li>Click Connect.</li>
-    </ol>
+  <section class="cta rv">
+    <h2>Your server. Your rules.</h2>
+    <div class="acts"><a class="btn" href="https://github.com/StarsMage/CryMeVPN/releases/latest" target="_blank" rel="noopener">Download Cry{mevpn}</a></div>
   </section>
 
   <footer>
-    MIT License. Built with Go, Wails and Xray-core.
+    <p>Released under the MIT License. Thanks to Xray-core (MPL-2.0), Wails and AmneziaVPN.</p>
+    <p>Use this software in accordance with the laws of your country. The user assumes full responsibility for its use.</p>
   </footer>
-
+</div>
 </main>
+
+<script>
+document.documentElement.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// tilt
+const tilt=document.getElementById('tilt');
+if(!reduce&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+  tilt.style.transform='perspective(900px) rotateY('+x*10+'deg) rotateX('+(-y*7)+'deg)';
+});
+
+// tabs
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.pan').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+}));
+
+// deploy log demo
+const lines=['Connecting to <b>203.0.113.10</b> over SSH','Installing Docker (skipped if present)','Deploying Xray: VLESS + Reality','Starting the container','<b>Server is ready.</b> Click Connect.'];
+const log=document.getElementById('log'),pb=document.getElementById('pb');let run=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(){
+  const id=++run;log.innerHTML='';pb.style.width='0';
+  for(let i=0;i<lines.length;i++){
+    if(id!==run)return;
+    log.innerHTML+='<div>✓ '+lines[i]+'</div>';
+    pb.style.width=((i+1)/lines.length*100)+'%';
+    if(!reduce)await sleep(900);
+  }
+}
+const t=new IntersectionObserver(es=>{if(es[0].isIntersecting){t.disconnect();play()}},{threshold:.4});
+t.observe(document.getElementById('term'));
+document.getElementById('rp').addEventListener('click',play);
+</script>
 </body>
 </html>

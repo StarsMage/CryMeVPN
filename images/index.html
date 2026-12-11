@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cry{mevpn} — your own VPN on your own VPS</title>
+<meta name="description" content="A desktop VPN client built on the Xray core. It deploys your own VPN server to your VPS in a few clicks.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='20' cy='60' r='9' fill='%231c1c1c'/><circle cx='45' cy='45' r='9' fill='%231c1c1c'/><circle cx='80' cy='30' r='9' fill='%231c1c1c'/><circle cx='65' cy='70' r='9' fill='%231c1c1c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#1c1c1c;
+  --text:#4a4a4a;
+  --muted:#8a8a8a;
+  --line:#e8e8e8;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;background:var(--bg)}
+body{font:400 17px/1.65 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:620px;margin:0 auto;padding:14vh 24px 10vh}
+
+.logo{display:block;width:112px;height:auto}
+.logo .l{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease .1s forwards}
+.logo ellipse{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .5s ease forwards;animation-delay:calc(var(--i)*.18s + .1s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+
+h1{margin-top:44px;font-size:clamp(40px,9vw,68px);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--ink)}
+h1 span{color:#b5b5b5;font-weight:400}
+.lead{margin-top:22px;max-width:30em;font-size:19px;color:var(--text)}
+
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin-top:36px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;transition:background .15s}
+.btn:hover{background:#000}
+.link{color:var(--ink);text-underline-offset:4px;text-decoration-color:#c9c9c9;transition:text-decoration-color .15s}
+.link:hover{text-decoration-color:var(--ink)}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+
+.shot{display:block;width:260px;max-width:100%;height:auto;margin-top:72px;border:1px solid var(--line);border-radius:14px}
+
+section{margin-top:80px}
+h2{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:14px}
+ul,ol{list-style:none;padding:0}
+li{padding:14px 0;border-top:1px solid var(--line);color:var(--ink)}
+li:last-child{border-bottom:1px solid var(--line)}
+ol{counter-reset:s}
+ol li{display:flex;gap:18px;counter-increment:s}
+ol li::before{content:counter(s);color:var(--muted);min-width:1ch}
+
+footer{margin-top:80px;font-size:14px;color:var(--muted)}
+footer a{text-underline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .logo .l,.logo ellipse{animation:none;stroke-dashoffset:0;opacity:1}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <svg class="logo" viewBox="120 50 460 270" role="img" aria-label="Cry{mevpn} logo">
+    <path class="l" pathLength="1" d="M177 148L352 112L519 86L438 225L285 284" fill="none" stroke="#1c1c1c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#1c1c1c">
+      <ellipse style="--i:0" cx="177" cy="148" rx="38" ry="28"/>
+      <ellipse style="--i:1" cx="352" cy="112" rx="38" ry="28"/>
+      <ellipse style="--i:2" cx="519" cy="86" rx="38" ry="28"/>
+      <ellipse style="--i:3" cx="438" cy="225" rx="38" ry="28"/>
+      <ellipse style="--i:4" cx="285" cy="284" rx="38" ry="28"/>
+    </g>
+  </svg>
+
+  <h1>Cry<span>{</span>mevpn<span>}</span></h1>
+  <p class="lead">A desktop VPN client built on the Xray core. It deploys your own VPN server to your VPS in a few clicks.</p>
+
+  <div class="actions">
+    <a class="btn" href="https://github.com/StarsMage/CryMeVPN/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="link" href="https://github.com/StarsMage/CryMeVPN" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+  <p class="note">Windows and Linux (GNOME).</p>
+
+  <img class="shot" src="images/app.png" alt="Cry{mevpn} main window" onerror="this.remove()">
+
+  <section>
+    <h2>Why Cry{mevpn}</h2>
+    <ul>
+      <li>No third-party servers. You use your own VPS.</li>
+      <li>No log storage.</li>
+      <li>No selling of your data.</li>
+      <li>No console hassle. No manual commands on the server.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How to start</h2>
+    <ol>
+      <li>Enter the IP address, SSH port and credentials of your VPS.</li>
+      <li>Click Deploy Server and wait until it is configured.</li>
+      <li>Click Connect.</li>
+    </ol>
+  </section>
+
+  <footer>
+    MIT License. Built with Go, Wails and Xray-core.
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Cry{mevpn}
 <p align="center">
-  <img src="images/logocry.jpg" width="600" alt="Cry{mevpn} logo">
+  <img src="build/appicon.png" width="600" alt="Cry{mevpn} logo">
 </p>
 
 

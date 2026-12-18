@@ -5,7 +5,7 @@
 
 
 ![Release](https://img.shields.io/github/v/release/StarsMage/CryMeVPN)
-![Downloads](https://img.shields.io/github/downloads/StarsMage/CryMeVPN/total-black)
+![Downloads](https://img.shields.io/github/downloads/StarsMage/CryMeVPN/total)
 ![License](https://img.shields.io/github/license/StarsMage/CryMeVPN)
 ![Go](https://img.shields.io/github/go-mod/go-version/StarsMage/CryMeVPN)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue)
